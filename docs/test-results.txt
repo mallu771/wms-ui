@@ -1,0 +1,27 @@
+Command:      npm test   (UI and API already running locally; PLAYWRIGHT_JSON_OUTPUT_FILE set)
+Setup:        fresh copy of both projects, new venv, npm install, new SQLite database, migrate, seed_demo
+Environment:  Linux, Node v22.23.5, Python 3.13.18, Chromium via Playwright 1.63.0
+JSON stats:   {'startTime': '2026-11-30T04:46:18.187Z', 'expected': 18, 'unexpected': 0, 'skipped': 0, 'flaky': 0}
+
+Running 18 tests using 1 worker
+
+  ✓   1 [chromium] › tests/access.spec.ts:11:3 › admin sees only the navigation and actions for that role (1.2s)
+  ✓   2 [chromium] › tests/access.spec.ts:11:3 › auditor sees only the navigation and actions for that role (1.2s)
+  ✓   3 [chromium] › tests/access.spec.ts:11:3 › technician sees only the navigation and actions for that role (1.0s)
+  ✓   4 [chromium] › tests/access.spec.ts:20:1 › wrong password is rejected, and sign-out ends the session (2.0s)
+  ✓   5 [chromium] › tests/access.spec.ts:38:1 › a profile check that finishes after sign-out cannot restore the session (1.5s)
+  ✓   6 [chromium] › tests/access.spec.ts:63:1 › typing a forbidden URL does not grant access (910ms)
+  ✓   7 [chromium] › tests/access.spec.ts:69:1 › the API enforces roles without help from the UI (844ms)
+  ✓   8 [chromium] › tests/admin.spec.ts:3:1 › admin creates a user, changes the role, resets the password and removes access (10.7s)
+  ✓   9 [chromium] › tests/dashboard-and-shuttle.spec.ts:4:1 › dashboard counts and seven-day history agree with live stock (7.2s)
+  ✓  10 [chromium] › tests/dashboard-and-shuttle.spec.ts:34:1 › shuttle page shows the stored values (1.3s)
+  ✓  11 [chromium] › tests/mobile.spec.ts:11:1 › every page fits a 360px phone and the map is usable by touch (3.5s)
+  ✓  12 [chromium] › tests/multi-session.spec.ts:3:1 › another session's load and unload appear within five seconds (7.4s)
+  ✓  13 [chromium] › tests/multi-session.spec.ts:15:1 › a stale unload cannot remove a pallet that replaced the one on screen (4.6s)
+  ✓  14 [chromium] › tests/multi-session.spec.ts:38:1 › simultaneous loads into one location: exactly one succeeds (386ms)
+  ✓  15 [chromium] › tests/multi-session.spec.ts:46:1 › the map warns when updates fail and recovers afterwards (7.2s)
+  ✓  16 [chromium] › tests/stock.spec.ts:13:1 › technician loads a pallet, inspects it and unloads it (3.6s)
+  ✓  17 [chromium] › tests/stock.spec.ts:48:1 › invalid and duplicate loads are explained and store nothing (2.5s)
+  ✓  18 [chromium] › tests/stock.spec.ts:70:1 › a lost response is reported as unknown, not as success (2.0s)
+
+  18 passed (1.0m)
